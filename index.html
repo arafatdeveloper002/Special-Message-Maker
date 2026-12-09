@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>স্পেশাল মেসেজ মেকার - Arafat</title>
+    <title> Surprise Link Maker - Arafat + Maisha</title>
     <!-- কনফেটি লাইব্রেরি -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <!-- গুগল বাংলা ফন্ট (Hind Siliguri) -->
@@ -12,58 +12,38 @@
     <style>
         * { box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
         body {
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            background: linear-gradient(135deg, #d63031 0%, #ff7675 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             margin: 0;
-            padding: 20px 10px 85px 10px; /* ওয়াটারমার্কের জায়গা রাখার জন্য প্যাডিং বাড়ানো হলো */
+            padding: 20px 10px 95px 10px;
             overflow-x: hidden;
-            transition: background 1s ease;
-            position: relative;
-        }
-
-        /* ব্যাকগ্রাউন্ড ফ্লোটিং অ্যানিমেশন কন্টেইনার */
-        #animationCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
+            color: #fff;
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.93);
-            backdrop-filter: blur(12px);
+            background: #fff;
+            color: #2f3542;
             padding: 28px;
-            border-radius: 22px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.22);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
             width: 100%;
             max-width: 440px;
             text-align: center;
             z-index: 2;
-            animation: fadeInScale 0.8s ease-out;
+            animation: fadeInScale 0.5s ease-out;
+            position: relative;
         }
 
         @keyframes fadeInScale {
-            from { opacity: 0; transform: scale(0.9); }
+            from { opacity: 0; transform: scale(0.93); }
             to { opacity: 1; transform: scale(1); }
         }
 
-        /* কার্ড পালস ইফেক্ট */
-        .heart-beat-card {
-            animation: pulseCard 3s infinite ease-in-out;
-        }
-        @keyframes pulseCard {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.015); }
-        }
-
-        h2 { color: #2f3542; margin-top: 0; }
+        h2, h3 { color: #d63031; margin-top: 0; }
         label {
             display: block;
             text-align: left;
@@ -80,36 +60,29 @@
             border-radius: 10px;
             font-size: 15px;
             outline: none;
-            transition: border-color 0.3s;
             background: #fff;
+            color: #2f3542;
         }
         input:focus, select:focus, textarea:focus {
-            border-color: #ff4757;
+            border-color: #d63031;
         }
 
-        button {
-            background: linear-gradient(45deg, #ff4757, #ff6b81);
+        .btn {
+            background: linear-gradient(45deg, #d63031, #ff7675);
             color: white;
             border: none;
             padding: 13px;
             width: 100%;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 16px;
             font-weight: 700;
             cursor: pointer;
-            margin-top: 15px;
-            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
-            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 5px 15px rgba(214, 48, 49, 0.3);
+            transition: transform 0.2s;
         }
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.4);
-        }
-
-        .copy-btn {
-            background: linear-gradient(45deg, #2ed573, #1e90ff);
-            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.3);
-        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
         .music-btn {
             background: #3742fa;
@@ -117,368 +90,418 @@
             padding: 9px 20px;
             font-size: 14px;
             border-radius: 25px;
-            margin-top: 25px;
+            margin-top: 18px;
             box-shadow: 0 5px 15px rgba(55, 66, 250, 0.3);
         }
 
         .hidden { display: none !important; }
+
+        /* পিন লক */
+        .lock-icon { font-size: 48px; margin-bottom: 8px; }
+        .pin-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px 0;
+            font-size: 26px;
+            letter-spacing: 10px;
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        /* গিফট বক্স */
+        .gift-box {
+            font-size: 78px;
+            cursor: pointer;
+            animation: bounceGift 1.5s infinite ease-in-out;
+            margin: 20px 0;
+        }
+        @keyframes bounceGift {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* বেলুন গেম */
+        .balloon-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 18px 0;
+        }
+        .balloon {
+            background: #ff7675;
+            color: white;
+            padding: 18px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.15), 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            min-height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 13px;
+        }
+        .balloon.popped {
+            background: #dfe4ea;
+            color: #57606f;
+            transform: scale(0.95);
+            box-shadow: none;
+        }
+
+        /* খাম ও চিঠি */
+        .envelope {
+            background: #f1f2f6;
+            border: 2px dashed #d63031;
+            padding: 22px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin: 18px 0;
+            transition: background 0.3s;
+        }
+        .envelope:hover { background: #ffeaa7; }
+        .letter-content {
+            background: #fffdf9;
+            border-left: 4px solid #d63031;
+            padding: 18px;
+            text-align: left;
+            border-radius: 10px;
+            line-height: 1.75;
+            font-size: 16px;
+            color: #2f3542;
+            margin-top: 15px;
+        }
+
+        /* ওয়াটারমার্ক */
+        .watermark {
+            position: fixed;
+            bottom: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 8px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #2f3542;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            min-width: 210px;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .watermark:hover { transform: translateX(-50%) scale(1.05); }
+        .watermark img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid #d63031;
+        }
 
         .result-box {
             word-break: break-all;
             background: #f1f2f6;
             padding: 12px;
             border-radius: 10px;
-            margin-top: 12px;
-            font-size: 13px;
-            border: 1.5px dashed #a4b0be;
-            color: #2f3542;
-            max-height: 100px;
-            overflow-y: auto;
-        }
-
-        /* ডিসপ্লে ইমেজ ফ্রেম ও অ্যানিমেশন */
-        .photo-frame {
-            width: 160px;
-            height: 160px;
-            margin: 0 auto 15px auto;
-            border-radius: 50%;
-            padding: 5px;
-            background: linear-gradient(45deg, #ff4757, #ffa502, #2ed573, #1e90ff);
-            background-size: 300% 300%;
-            animation: gradientBorder 4s ease infinite, floatPhoto 3s ease-in-out infinite;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-        .photo-frame img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #fff;
-        }
-        @keyframes gradientBorder {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        @keyframes floatPhoto {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-
-        /* ডিসপ্লে টেক্সট স্টাইল */
-        #displayTitle {
-            font-size: 25px;
-            margin-bottom: 12px;
-            color: #ff4757;
-        }
-        #displayMessage {
-            font-size: 17px;
-            line-height: 1.7;
-            color: #2f3542;
-            background: rgba(255, 255, 255, 0.7);
-            padding: 15px;
-            border-radius: 12px;
-            border-left: 4px solid #ff4757;
-        }
-
-        /* ফ্লোটিং পার্টিকেল (হার্ট/বৃষ্টির ফোঁটা) */
-        .particle {
-            position: fixed;
-            user-select: none;
-            pointer-events: none;
-            z-index: 1;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(105vh) scale(0.8) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(-10vh) scale(1.3) rotate(20deg); opacity: 0; }
-        }
-        @keyframes fallDown {
-            0% { transform: translateY(-10vh) translateX(0); opacity: 0.8; }
-            100% { transform: translateY(105vh) translateX(20px); opacity: 0.1; }
-        }
-
-        /* ওয়াটারমার্ক / ডেভেলপার ক্রেডিট স্টাইল (Netlify ব্যাজের ওপরে সেট করা) */
-        .watermark {
-            position: fixed;
-            bottom: 63px; 
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(5px);
-            padding: 6px 16px;
-            border-radius: 30px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            color: #2f3542;
-            font-size: 15px;
+            margin-top: 10px;
+            font-size: 14px;
             font-weight: 600;
-            transition: transform 0.2s, background 0.2s;
-        }
-        .watermark:hover {
-            transform: translateX(-50%) scale(1.05);
-            background: #ffffff;
-        }
-        .watermark img {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid #ff4757;
+            border: 1.5px dashed #2ed573;
+            color: #2f3542;
+            text-align: center;
         }
     </style>
 </head>
 <body>
 
-    <div id="animationCanvas"></div>
-
-    <!-- ফর্ম সেকশন -->
-    <div class="container" id="formSection">
-        <h2>💌 স্পেশাল মেসেজ লিংক মেকার</h2>
-        <form id="wishForm" onsubmit="generateLink(event)">
+    <!-- ১. ক্রিয়েটর ফর্ম -->
+    <div class="container" id="creatorFormSection">
+        <h2>✨ সারপ্রাইজ লিংক মেকার</h2>
+        <form onsubmit="generateSurpriseLink(event)">
             <label>আপনার নাম:</label>
-            <input type="text" id="sender" placeholder="যেমন: আরাফাত" required>
+            <input type="text" id="formSender" placeholder="যেমন: আরাফাত" required>
 
             <label>সঙ্গিনীর নাম:</label>
-            <input type="text" id="receiver" placeholder="যেমন: মাইশা" required>
-            
+            <input type="text" id="formReceiver" placeholder="যেমন: মাইশা" required>
+
             <label>উপলক্ষ নির্বাচন করুন:</label>
-            <select id="category" onchange="updateDefaultTemplates()">
+            <select id="formCategory" onchange="updateTemplates()">
                 <option value="birthday">🎂 জন্মদিনের শুভেচ্ছা (Birthday Wish)</option>
                 <option value="sorry">🥺 ক্ষমা প্রার্থনা (Say Sorry)</option>
             </select>
 
-            <label>সঙ্গিনীর বা আপনাদের ছবি যোগ করুন (ঐচ্ছিক):</label>
-            <input type="file" id="photoInput" accept="image/*" onchange="processImage(event)">
-            <small style="display:block; text-align:left; color:#747d8c; font-size:12px;">ছবি দিলে সুন্দর অ্যানিমেটেড ফ্রেমে দেখাবে।</small>
+            <label>গোপন পিন কোড (যেমন: 1234):</label>
+            <input type="password" id="formPin" maxlength="6" placeholder="সংখ্যা দিন" required>
 
-            <label>রেডিমেড মেসেজ বেছে নিন (অথবা নিচে নিজে লিখুন):</label>
+            <label>রেডিমেড মেসেজ থেকে বেছে নিন:</label>
             <select id="templateSelect" onchange="applyTemplate()"></select>
 
-            <label>আপনার বার্তা (চাইলে পরিবর্তন করতে পারেন):</label>
-            <textarea id="message" rows="3" required></textarea>
-            
-            <button type="submit">ম্যাজিক লিংক তৈরি করুন ✨</button>
+            <label>আপনার চিঠি / বার্তা:</label>
+            <textarea id="formLetter" rows="3" required></textarea>
+
+            <button type="submit" class="btn" id="genBtn">অটো শর্ট লিংক তৈরি করুন 🔗</button>
         </form>
 
-        <div id="linkOutput" class="hidden">
-            <p style="margin-bottom: 5px; font-weight: 700; color: #2ed573;">🎉 লিংক তৈরি হয়ে গেছে!</p>
+        <div id="linkOutput" class="hidden" style="margin-top: 15px;">
+            <p style="font-weight: 700; color: #2ed573; margin: 0;">🎉 ছোট লিংক তৈরি হয়ে গেছে!</p>
             <div class="result-box" id="generatedLinkText"></div>
-            <button class="copy-btn" onclick="copyLink()">লিংক কপি করুন 📋</button>
+            <button class="btn" style="background: #2ed573; margin-top: 10px;" onclick="copyLink()">লিংক কপি করুন 📋</button>
         </div>
     </div>
 
-    <!-- ডিসপ্লে সেকশন -->
-    <div class="container heart-beat-card hidden" id="displaySection">
-        <!-- ইউজারের আপলোড করা ছবির ফ্রেম -->
-        <div class="photo-frame hidden" id="userPhotoContainer">
-            <img id="displayPhoto" src="" alt="Special Photo">
+    <!-- ২. পিন লক -->
+    <div class="container hidden" id="lockSection">
+        <div class="lock-icon">🔒</div>
+        <h3>A Surprise is Waiting For You</h3>
+        <p>গোপন পিন কোডটি দিয়ে আনলক করুন:</p>
+        <div class="pin-dots" id="pinDisplay">_ _ _ _</div>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 260px; margin: 0 auto;">
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(1)">1</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(2)">2</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(3)">3</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(4)">4</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(5)">5</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(6)">6</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(7)">7</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(8)">8</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(9)">9</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="clearPin()">C</button>
+            <button class="btn" style="margin:0; background:#f1f2f6; color:#333;" onclick="pressNum(0)">0</button>
+            <button class="btn" style="margin:0; background:#d63031; color:#fff;" onclick="submitPin()">✔</button>
+        </div>
+    </div>
+
+    <!-- ৩. গিফট বক্স -->
+    <div class="container hidden" id="giftSection">
+        <h3>This one's just for you ❤️</h3>
+        <p>নিচের গিফট বক্সে ট্যাপ করুন:</p>
+        <div class="gift-box" onclick="nextStep(2)">🎁</div>
+    </div>
+
+    <!-- ৪. বেলুন পপ গেম -->
+    <div class="container hidden" id="balloonSection">
+        <h3>Pop all balloons 🎈</h3>
+        <p>সবগুলো বেলুনে ক্লিক করুন :</p>
+        <div class="balloon-grid" id="balloonGrid"></div>
+        <button class="btn hidden" id="balloonNextBtn" onclick="nextStep(3)">পরবর্তী ধাপ ➔</button>
+    </div>
+
+    <!-- ৫. খাম ও চিঠি -->
+    <div class="container hidden" id="letterSection">
+        <h3 id="displayTitle">Special Message 💌</h3>
+        
+        <div class="envelope" onclick="openEnvelope()">
+            <span style="font-size: 40px;">✉️</span>
+            <p style="margin: 5px 0 0; font-weight: bold;">চিঠিটি পড়তে এখানে ট্যাপ করুন</p>
+        </div>
+        
+        <div class="letter-content hidden" id="fullLetterContainer">
+            <p id="displayLetterText"></p>
+            <p style="text-align: right; font-weight: bold; color: #d63031; margin-top: 15px;" id="displaySenderName"></p>
         </div>
 
-        <h1 id="displayTitle"></h1>
-        <p id="displayMessage"></p>
-        <h3 id="displaySender" style="margin-top: 18px;"></h3>
-
-        <!-- মিউজিক প্লেয়ার ও কন্ট্রোল বাটন -->
         <audio id="bgMusic" loop></audio>
         <button class="music-btn hidden" id="musicControl" onclick="toggleMusic()">🎵 মিউজিক চালু করুন</button>
+        <button class="btn hidden" id="finishBtn" onclick="showFinalScreen()">শেষ উপহার দেখুন 🎉</button>
     </div>
 
-    <!-- আপনার নিজস্ব ওয়াটারমার্ক (Arafat) -->
+    <!-- ৬. ফাইনাল স্ক্রিন -->
+    <div class="container hidden" id="finalSection">
+        <h1 style="color: #d63031; font-size: 28px;">Best Wishes! 💖</h1>
+        <p style="font-size: 16px; line-height: 1.6;">সবসময় ভালো ও আনন্দে থেকো।</p>
+        <button class="btn" onclick="location.reload()">পুনরায় দেখুন 🔄</button>
+    </div>
+
+    <!-- ওয়াটারমার্ক -->
     <a href="https://www.facebook.com/share/1EBxo3Uq3j/" target="_blank" class="watermark" title="ফেসবুক প্রোফাইল দেখুন">
-        <img src="Creator-Arafat.png" alt="Arafat Islam">
+        <img src="Creator-Arafat.jpg" alt="Arafat Islam">
         <span>Created by <strong>Arafat Islam</strong></span>
     </a>
 
     <script>
         /* =================================================================
            মিউজিক সেটিংস:
-           enableMusic: true করা হয়েছে। 
-           ফোল্ডারে birthday.mp3 এবং sorry.mp3 নামে গান দুটি রাখতে হবে।
+           enableMusic: true করলেই ডিসপ্লে পেজে মিউজিক বাটন আসবে।
         ================================================================= */
         const MUSIC_CONFIG = {
-            enableMusic: true, 
-            birthdaySong: "birthday.mp3", 
-            sorrySong: "sorry.mp3"        
+            enableMusic: false,
+            birthdaySong: "birthday.mp3",
+            sorrySong: "sorry.mp3"
         };
 
-        // ডিফল্ট হৃদয়স্পর্শী মেসেজ সমূহ
         const templates = {
             birthday: [
-                "শুভ জন্মদিন আমার প্রিয়! তোমার হাসিটা যেন সারা জীবন এভাবেই অমলিন থাকে। আমার জীবনের সবচেয়ে সুন্দর উপহার তুমি। অনেক ভালোবাসি তোমায়! ❤️🎂",
-                "আজকের এই বিশেষ দিনে সৃষ্টিকর্তার কাছে একটাই প্রার্থনা, তোমার জীবনের প্রতিটি স্বপ্ন যেন পূরণ হয়। শুভ জন্মদিন জান! 🎈✨",
-                "পৃথিবীর সবচেয়ে সুন্দর মানুষটিকে জানাই জন্মদিনের অনেক অনেক শুভেচ্ছা। সারাজীবন এভাবেই পাশে থেকো। শুভ জন্মদিন! 💖🌹"
+                "শুভ জন্মদিন আমার প্রিয়! তোমার হাসিটা যেন সারা জীবন এভাবেই অমলিন থাকে। ❤️🎂",
+                "আজকের এই বিশেষ দিনে প্রার্থনা, তোমার জীবনের প্রতিটি স্বপ্ন পূরণ হোক। 🎈✨",
+                "জন্মদিনের অনেক অনেক শুভেচ্ছা। সারাজীবন এভাবেই পাশে থেকো। 💖🌹"
             ],
             sorry: [
-                "আমি জানি আমার কারণে তুমি কষ্ট পেয়েছো। বিশ্বাস করো, তোমাকে কষ্ট দেওয়ার কোনো উদ্দেশ্য আমার ছিল না। প্লিজ আমাকে ক্ষমা করে দাও, আমি তোমাকে অনেক ভালোবাসি। 🥺💔",
-                "তোমার অভিমানের কাছে আমি বারবার হেরে যাই। আর রাগ করে থেকো না প্লিজ, তোমার মুখের ওই মিষ্টি হাসিটা ছাড়া আমার কিছুই ভালো লাগে না। আই অ্যাম রিয়েলি সরি! 💙🙏",
-                "ভুল মানুষ মাত্রই হয়, কিন্তু তোমাকে হারানোর ভয় আমাকে প্রতি মুহূর্তে কুঁড়ে কুঁড়ে খাচ্ছে। প্লিজ সব ভুলে আবার আগের মতো কথা বলো। সরি জান! 🥀💧"
+                "আমি জানি আমার কারণে তুমি কষ্ট পেয়েছো। প্লিজ আমাকে ক্ষমা করে দাও। 🥺💔",
+                "তোমার অভিমানের কাছে আমি হেরে যাই। আর রাগ করে থেকো না প্লিজ। 💙🙏",
+                "ভুল মানুষ মাত্রই হয়, প্লিজ সব ভুলে আবার আগের মতো কথা বলো। সরি জান! 🥀💧"
             ]
         };
 
-        const categorySelect = document.getElementById('category');
+        const formCategory = document.getElementById('formCategory');
         const templateSelect = document.getElementById('templateSelect');
-        const messageBox = document.getElementById('message');
-        let compressedImageBase64 = "";
+        const formLetter = document.getElementById('formLetter');
 
-        function updateDefaultTemplates() {
-            const selectedCat = categorySelect.value;
+        function updateTemplates() {
+            const cat = formCategory.value;
             templateSelect.innerHTML = "";
-            
-            templates[selectedCat].forEach((msg, index) => {
-                const option = document.createElement('option');
-                option.value = msg;
-                option.innerText = `মেসেজ ${index + 1}: ${msg.substring(0, 35)}...`;
-                templateSelect.appendChild(option);
+            templates[cat].forEach((msg, idx) => {
+                const opt = document.createElement('option');
+                opt.value = msg;
+                opt.innerText = `মেসেজ ${idx + 1}: ${msg.substring(0, 28)}...`;
+                templateSelect.appendChild(opt);
             });
-
-            messageBox.value = templates[selectedCat][0];
+            formLetter.value = templates[cat][0];
         }
 
         function applyTemplate() {
-            messageBox.value = templateSelect.value;
+            formLetter.value = templateSelect.value;
+        }
+        updateTemplates();
+
+        let enteredPin = "";
+        let correctPin = "1431";
+
+        const queryParams = new URLSearchParams(window.location.search);
+        const targetReceiver = queryParams.get('to');
+
+        if (targetReceiver) {
+            document.getElementById('creatorFormSection').classList.add('hidden');
+            document.getElementById('lockSection').classList.remove('hidden');
+            correctPin = queryParams.get('pin') || "1431";
         }
 
-        updateDefaultTemplates();
-
-        // ছবি ছোট ও কম্প্রেস করে URL-এ নেওয়ার উপযোগী করা
-        function processImage(event) {
-            const file = event.target.files[0];
-            if (!file) {
-                compressedImageBase64 = "";
-                return;
+        function pressNum(num) {
+            if (enteredPin.length < 6) {
+                enteredPin += num;
+                updatePinDisplay();
             }
+        }
+        function clearPin() {
+            enteredPin = "";
+            updatePinDisplay();
+        }
+        function updatePinDisplay() {
+            let display = "";
+            for (let i = 0; i < 4; i++) {
+                display += i < enteredPin.length ? "● " : "_ ";
+            }
+            document.getElementById('pinDisplay').innerText = display.trim();
+        }
+        function submitPin() {
+            if (enteredPin === correctPin) {
+                document.getElementById('lockSection').classList.add('hidden');
+                document.getElementById('giftSection').classList.remove('hidden');
+                launchConfetti();
+            } else {
+                alert("ভুল পিন কোড!");
+                clearPin();
+            }
+        }
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const maxSize = 160; 
-                    let width = img.width;
-                    let height = img.height;
+        function nextStep(step) {
+            document.getElementById('giftSection').classList.add('hidden');
+            document.getElementById('balloonSection').classList.add('hidden');
+            document.getElementById('letterSection').classList.add('hidden');
 
-                    if (width > height) {
-                        if (width > maxSize) {
-                            height *= maxSize / width;
-                            width = maxSize;
-                        }
-                    } else {
-                        if (height > maxSize) {
-                            width *= maxSize / height;
-                            height = maxSize;
+            if (step === 2) {
+                document.getElementById('balloonSection').classList.remove('hidden');
+                setupBalloons();
+            } else if (step === 3) {
+                document.getElementById('letterSection').classList.remove('hidden');
+                setupLetterContent();
+            }
+        }
+
+        function setupBalloons() {
+            const grid = document.getElementById('balloonGrid');
+            grid.innerHTML = "";
+            const cat = queryParams.get('cat') || "birthday";
+            const texts = templates[cat];
+
+            texts.forEach((txt, idx) => {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.innerText = `বেলুন ${idx + 1} 🎈`;
+                let popped = false;
+                balloon.onclick = function() {
+                    if (!popped) {
+                        popped = true;
+                        balloon.classList.add('popped');
+                        balloon.innerText = txt;
+                        if (document.querySelectorAll('.balloon.popped').length === texts.length) {
+                            document.getElementById('balloonNextBtn').classList.remove('hidden');
                         }
                     }
-
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    compressedImageBase64 = canvas.toDataURL('image/jpeg', 0.65);
                 };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+                grid.appendChild(balloon);
+            });
         }
 
-        // URL চেক করে ডিসপ্লে মোড চালু করা
-        const hashParams = new URLSearchParams(window.location.hash.substring(1));
-        const queryParams = new URLSearchParams(window.location.search);
-        const receiver = hashParams.get('receiver') || queryParams.get('receiver');
+        function setupLetterContent() {
+            const sender = queryParams.get('from') || "আরাফাত";
+            const receiver = queryParams.get('to') || "";
+            const cat = queryParams.get('cat') || "birthday";
+            const letter = queryParams.get('msg') || "";
 
-        if (receiver) {
-            document.getElementById('formSection').classList.add('hidden');
-            document.getElementById('displaySection').classList.remove('hidden');
-
-            const sender = hashParams.get('sender') || queryParams.get('sender');
-            const category = hashParams.get('category') || queryParams.get('category');
-            const message = hashParams.get('message') || queryParams.get('message');
-            const photoData = hashParams.get('photo');
-
-            if (photoData) {
-                document.getElementById('userPhotoContainer').classList.remove('hidden');
-                document.getElementById('displayPhoto').src = photoData;
+            if (cat === 'birthday') {
+                document.getElementById('displayTitle').innerText = `শুভ জন্মদিন, ${receiver}! 🎂💖`;
+                document.body.style.background = "linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%)";
+            } else {
+                document.getElementById('displayTitle').innerText = `প্লিজ ক্ষমা করে দাও, ${receiver} 🥺💙`;
+                document.body.style.background = "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)";
             }
 
-            document.getElementById('displayMessage').innerText = message;
-            document.getElementById('displaySender').innerText = `— ইতি, তোমারই ${sender}`;
+            document.getElementById('displayLetterText').innerText = letter;
+            document.getElementById('displaySenderName').innerText = `— ইতি, ${sender}`;
 
             const bgMusic = document.getElementById('bgMusic');
             const musicControl = document.getElementById('musicControl');
-
-            if (category === 'birthday') {
-                document.getElementById('displayTitle').innerText = `শুভ জন্মদিন, ${receiver}! 🎂💖`;
-                document.getElementById('displayTitle').style.color = "#ff4757";
-                document.getElementById('displayMessage').style.borderLeftColor = "#ff4757";
-                document.getElementById('displaySender').style.color = "#ff4757";
-                document.body.style.background = "linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%)";
-                
-                if (MUSIC_CONFIG.enableMusic) {
-                    bgMusic.src = MUSIC_CONFIG.birthdaySong;
-                    musicControl.classList.remove('hidden');
-                }
-                launchBirthdayEffects();
-            } else {
-                document.getElementById('displayTitle').innerText = `প্লিজ ক্ষমা করে দাও, ${receiver} 🥺💙`;
-                document.getElementById('displayTitle').style.color = "#1e90ff";
-                document.getElementById('displayMessage').style.borderLeftColor = "#1e90ff";
-                document.getElementById('displaySender').style.color = "#1e90ff";
-                document.body.style.background = "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)";
-                
-                if (MUSIC_CONFIG.enableMusic) {
-                    bgMusic.src = MUSIC_CONFIG.sorrySong;
-                    musicControl.classList.remove('hidden');
-                }
-                launchSorryEffects();
+            if (MUSIC_CONFIG.enableMusic) {
+                bgMusic.src = cat === 'birthday' ? MUSIC_CONFIG.birthdaySong : MUSIC_CONFIG.sorrySong;
+                musicControl.classList.remove('hidden');
             }
         }
 
-        function launchBirthdayEffects() {
-            confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
-            setTimeout(() => {
-                confetti({ particleCount: 100, angle: 60, spread: 55, origin: { x: 0 } });
-                confetti({ particleCount: 100, angle: 120, spread: 55, origin: { x: 1 } });
-            }, 700);
-
-            const emojis = ['❤️', '💖', '🎂', '🎈', '✨', '🌹'];
-            setInterval(() => {
-                createParticle(emojis[Math.floor(Math.random() * emojis.length)], 'floatUp', 4 + Math.random() * 3);
-            }, 350);
+        function openEnvelope() {
+            document.querySelector('.envelope').style.display = 'none';
+            document.getElementById('fullLetterContainer').classList.remove('hidden');
+            document.getElementById('finishBtn').classList.remove('hidden');
+            launchConfetti();
         }
 
-        function launchSorryEffects() {
-            const emojis = ['💧', '💙', '🥺', '🤍', '✨'];
-            setInterval(() => {
-                createParticle(emojis[Math.floor(Math.random() * emojis.length)], 'fallDown', 3 + Math.random() * 3);
-            }, 300);
+        function showFinalScreen() {
+            document.getElementById('letterSection').classList.add('hidden');
+            document.getElementById('finalSection').classList.remove('hidden');
+            launchConfetti();
         }
 
-        function createParticle(emoji, animationName, duration) {
-            const particle = document.createElement('div');
-            particle.classList.add('particle');
-            particle.innerText = emoji;
-            particle.style.left = Math.random() * 100 + 'vw';
-            particle.style.fontSize = (18 + Math.random() * 18) + 'px';
-            particle.style.animation = `${animationName} ${duration}s linear forwards`;
-            document.getElementById('animationCanvas').appendChild(particle);
-
-            setTimeout(() => {
-                particle.remove();
-            }, duration * 1000);
+        function launchConfetti() {
+            confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
         }
 
-        // ব্রাউজার পলিসির কারণে ইউজারের ক্লিকে মিউজিক অন/অফ হবে
         function toggleMusic() {
             const bgMusic = document.getElementById('bgMusic');
             const musicControl = document.getElementById('musicControl');
             if (bgMusic.paused) {
                 bgMusic.play().then(() => {
                     musicControl.innerText = "⏸️ মিউজিক বন্ধ করুন";
-                }).catch(e => {
-                    alert("অডিও ফাইলটি ফোল্ডারে পাওয়া যায়নি বা ব্রাউজারে লোড হতে সমস্যা হচ্ছে।");
+                }).catch(() => {
+                    alert("অডিও ফাইলটি ফোল্ডারে পাওয়া যায়নি।");
                 });
             } else {
                 bgMusic.pause();
@@ -486,33 +509,48 @@
             }
         }
 
-        function generateLink(event) {
-            event.preventDefault();
-            const sender = encodeURIComponent(document.getElementById('sender').value.trim());
-            const receiver = encodeURIComponent(document.getElementById('receiver').value.trim());
-            const category = document.getElementById('category').value;
-            const message = encodeURIComponent(document.getElementById('message').value.trim());
+        // অটোমেটিক শর্ট লিংক তৈরি (is.gd JSONP ব্যবহার করে)
+        function generateSurpriseLink(e) {
+            e.preventDefault();
+            const genBtn = document.getElementById('genBtn');
+            genBtn.disabled = true;
+            genBtn.innerText = "ছোট লিংক তৈরি হচ্ছে... ⏳";
 
-            const currentUrl = window.location.href.split('#')[0].split('?')[0];
-            let hashString = `sender=${sender}&receiver=${receiver}&category=${category}&message=${message}`;
-            
-            if (compressedImageBase64) {
-                hashString += `&photo=${encodeURIComponent(compressedImageBase64)}`;
-            }
+            const from = encodeURIComponent(document.getElementById('formSender').value.trim());
+            const to = encodeURIComponent(document.getElementById('formReceiver').value.trim());
+            const cat = encodeURIComponent(document.getElementById('formCategory').value);
+            const pin = encodeURIComponent(document.getElementById('formPin').value.trim());
+            const msg = encodeURIComponent(document.getElementById('formLetter').value.trim());
 
-            const finalLink = `${currentUrl}#${hashString}`;
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            const longUrl = `${baseUrl}?from=${from}&to=${to}&cat=${cat}&pin=${pin}&msg=${msg}`;
 
-            document.getElementById('linkOutput').classList.remove('hidden');
-            document.getElementById('generatedLinkText').innerText = finalLink;
+            const callbackName = 'shortenerCb_' + Date.now();
+            window[callbackName] = function(data) {
+                genBtn.disabled = false;
+                genBtn.innerText = "অটো শর্ট লিংক তৈরি করুন 🔗";
+                document.getElementById('linkOutput').classList.remove('hidden');
+                document.getElementById('generatedLinkText').innerText = data.shorturl || longUrl;
+                delete window[callbackName];
+            };
+
+            const script = document.createElement('script');
+            script.src = `https://is.gd/create.php?format=json&callback=${callbackName}&url=${encodeURIComponent(longUrl)}`;
+            script.onerror = function() {
+                genBtn.disabled = false;
+                genBtn.innerText = "অটো শর্ট লিংক তৈরি করুন 🔗";
+                document.getElementById('linkOutput').classList.remove('hidden');
+                document.getElementById('generatedLinkText').innerText = longUrl;
+            };
+            document.body.appendChild(script);
         }
 
         function copyLink() {
-            const linkText = document.getElementById('generatedLinkText').innerText;
-            navigator.clipboard.writeText(linkText).then(() => {
-                alert("লিংক কপি হয়েছে! এখন আপনার সঙ্গিনীকে পাঠিয়ে দিন।");
+            const text = document.getElementById('generatedLinkText').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("লিংক কপি হয়েছে! এখন পাঠিয়ে দিন।");
             });
         }
     </script>
-
 </body>
 </html>
